@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Information Age · Computing &amp; Data Processing Kiosk</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="app" class="kiosk-shell" data-screen="attract">
+    <!-- Subtle museum watermark artwork in lower-left background -->
+    <div id="watermark-layer" class="watermark-layer" aria-hidden="true"></div>
+
+    <!-- Screen 1: Attract / Home -->
+    <section id="screen-attract" class="screen screen--active" aria-label="Welcome">
+      <header class="museum-header">
+        <p class="eyebrow">Science Museum Group · Information Age</p>
+        <h1>Computing &amp; Data Processing</h1>
+        <p class="lead">
+          Explore <span id="total-count">1,089</span> digitised artefacts from the museum’s collection—from Victorian brass calculating engines to 3D-printed objects.
+        </p>
+      </header>
+
+      <div class="attract-stage">
+        <div class="attract-copy">
+          <p class="attract-kicker">Featured in the Collection</p>
+          <h2 id="attract-title" class="attract-title">Loading exhibit…</h2>
+          <div class="hairline"></div>
+          <p id="attract-desc" class="attract-desc"></p>
+          <div class="attract-actions">
+            <button id="btn-start-explore" class="btn btn--primary" type="button">
+              Choose a Topic
+            </button>
+            <button id="btn-attract-surprise" class="btn btn--secondary" type="button">
+              Surprise Me
+            </button>
+          </div>
+        </div>
+
+        <button id="attract-frame-btn" class="media-column media-column--button" type="button" aria-label="Explore featured exhibit">
+          <div class="media-frame">
+            <img id="attract-image" src="" alt="" />
+            <span class="touch-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11V6a2 2 0 1 1 4 0v5"/>
+                <path d="M13 10.5a1.5 1.5 0 0 1 3 0v1.5"/>
+                <path d="M16 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.4-3.4l-1.4-2.8a1.5 1.5 0 0 1 2.5-1.6L9 16"/>
+              </svg>
+              <span>Touch</span>
+            </span>
+          </div>
+          <div class="media-caption">
+            <p id="attract-caption-1" class="caption-primary"></p>
+            <p id="attract-caption-2" class="caption-secondary"></p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Choose Topic Hub -->
+    <section id="screen-topics" class="screen" aria-label="Choose topic" hidden>
+      <div class="topics-header">
+        <div>
+          <p class="eyebrow">Information Age · Explore Beyond the Case</p>
+          <h2 class="section-heading">Choose a Topic</h2>
+        </div>
+        <button id="btn-hub-surprise" class="btn btn--secondary" type="button">
+          Surprise Me
+        </button>
+      </div>
+
+      <div class="topic-tabs" role="tablist" aria-label="Browse categories">
+        <button class="tab-btn tab-btn--active" data-tab="themes" role="tab" aria-selected="true" type="button">
+          Curated Stories
+        </button>
+        <button class="tab-btn" data-tab="object_types" role="tab" aria-selected="false" type="button">
+          Object Types
+        </button>
+        <button class="tab-btn" data-tab="eras" role="tab" aria-selected="false" type="button">
+          Timeline Eras
+        </button>
+        <button class="tab-btn" data-tab="makers" role="tab" aria-selected="false" type="button">
+          Top Makers
+        </button>
+      </div>
+
+      <div id="topics-grid" class="topics-grid" role="region" aria-live="polite"></div>
+    </section>
+
+    <!-- Screen 3A: Two-Column Museum Slide View -->
+    <section id="screen-slide" class="screen" aria-label="Exhibit story" hidden>
+      <div class="slide-topbar">
+        <span id="slide-collection-name" class="eyebrow"></span>
+        <div class="slide-mode-actions">
+          <button id="btn-toggle-highlights" class="pill-btn" type="button" hidden>
+            Showing Highlights · View All
+          </button>
+          <button id="btn-open-grid" class="pill-btn" type="button">
+            View All in Grid
+          </button>
+        </div>
+      </div>
+
+      <div class="slide-layout">
+        <div class="slide-left">
+          <h2 id="slide-title" class="slide-title"></h2>
+          <div class="hairline hairline--connect"></div>
+          <p id="slide-description" class="slide-description"></p>
+          <button id="btn-read-more" class="link-btn" type="button" hidden>
+            Read full story →
+          </button>
+          <dl id="slide-meta" class="meta-list"></dl>
+        </div>
+
+        <div class="slide-right">
+          <div class="media-and-next">
+            <button id="btn-touch-media" class="media-column media-column--button" type="button" aria-label="Inspect exhibit photograph and full details">
+              <div class="media-frame">
+                <img id="slide-image" src="" alt="" />
+                <span class="touch-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11V6a2 2 0 1 1 4 0v5"/>
+                    <path d="M13 10.5a1.5 1.5 0 0 1 3 0v1.5"/>
+                    <path d="M16 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.4-3.4l-1.4-2.8a1.5 1.5 0 0 1 2.5-1.6L9 16"/>
+                  </svg>
+                  <span>Touch</span>
+                </span>
+              </div>
+              <div class="media-caption">
+                <p id="slide-caption-1" class="caption-primary"></p>
+                <p id="slide-caption-2" class="caption-secondary"></p>
+              </div>
+            </button>
+
+            <button id="btn-inline-next" class="inline-next" type="button" aria-label="Next exhibit">
+              <span class="inline-next-chevron" aria-hidden="true">&rsaquo;</span>
+              <span class="inline-next-label">Next</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3B: Collection Photo Grid + Tap-Only Filters -->
+    <section id="screen-grid" class="screen" aria-label="Collection grid" hidden>
+      <div class="grid-header">
+        <div>
+          <p id="grid-collection-label" class="eyebrow"></p>
+          <h2 id="grid-count-heading" class="section-heading"></h2>
+        </div>
+        <button id="btn-back-to-slide" class="pill-btn" type="button">
+          Back to Story View
+        </button>
+      </div>
+
+      <div class="filter-bar" aria-label="Filter collection">
+        <div id="filter-eras" class="filter-row"></div>
+        <div id="filter-makers" class="filter-row"></div>
+      </div>
+
+      <div id="exhibit-grid" class="exhibit-grid"></div>
+
+      <div id="grid-empty" class="empty-state" hidden>
+        <h3>No exhibits match those filters</h3>
+        <p>Try clearing your filters or selecting another topic from the collection.</p>
+        <div class="empty-actions">
+          <button id="btn-reset-filters" class="btn btn--primary" type="button">
+            Reset Filters
+          </button>
+          <button id="btn-empty-topics" class="btn btn--secondary" type="button">
+            Choose Another Topic
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: Touch Photo Lightbox & Full Record Overlay -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+      <div class="lightbox-card">
+        <button id="btn-lightbox-close" class="lightbox-close" type="button" aria-label="Close detail view">
+          ✕ Close
+        </button>
+        <div class="lightbox-body">
+          <div class="lightbox-media">
+            <img id="lightbox-image" src="" alt="" />
+            <p id="lightbox-caption-1" class="caption-primary"></p>
+            <p id="lightbox-caption-2" class="caption-secondary"></p>
+          </div>
+          <div class="lightbox-info">
+            <p id="lightbox-era" class="eyebrow"></p>
+            <h2 id="lightbox-title"></h2>
+            <p id="lightbox-description" class="lightbox-description"></p>
+            <dl id="lightbox-meta" class="meta-list"></dl>
+            <div class="takehome-box">
+              <p class="takehome-title">Take-Home Collection Reference</p>
+              <p id="lightbox-reference" class="takehome-ref"></p>
+            </div>
+            <p id="lightbox-rights" class="lightbox-rights"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Idle Warning Toast -->
+    <div id="idle-toast" class="idle-toast" role="status" aria-live="polite" hidden>
+      <span>Still exploring? Returning to Home in <strong id="idle-countdown">10</strong>s…</span>
+      <button id="btn-stay-active" class="pill-btn pill-btn--light" type="button">
+        Keep Exploring
+      </button>
+    </div>
+
+    <!-- Persistent Dark Bottom Control Bar (matching reference kiosk) -->
+    <nav id="bottom-bar" class="bottom-bar" aria-label="Kiosk navigation">
+      <div class="bottom-group bottom-group--left">
+        <button id="nav-home" class="bar-btn" type="button">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V20h14V9.5"/>
+          </svg>
+          <span>Home</span>
+        </button>
+        <button id="nav-topics" class="bar-btn" type="button">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="7" width="11" height="12" rx="1.5"/>
+            <path d="M9 4h10v12"/>
+          </svg>
+          <span>Choose topic</span>
+        </button>
+      </div>
+
+      <div id="nav-pager" class="bottom-group bottom-group--center" hidden>
+        <button id="nav-prev" class="pager-arrow" type="button" aria-label="Previous exhibit">
+          &lsaquo;
+          <span class="pager-word">Previous</span>
+        </button>
+        <div id="nav-dots" class="pager-dots" aria-live="polite"></div>
+        <button id="nav-next" class="pager-arrow" type="button" aria-label="Next exhibit">
+          &rsaquo;
+          <span class="pager-word">Next</span>
+        </button>
+      </div>
+
+      <div class="bottom-group bottom-group--right">
+        <button id="nav-large-text" class="bar-btn" type="button" aria-pressed="false">
+          <span class="aa-icon" aria-hidden="true">A<sup>A</sup></span>
+          <span>Large text</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
