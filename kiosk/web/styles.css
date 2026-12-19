@@ -59,8 +59,20 @@ button:focus-visible {
   height: 280px;
   pointer-events: none;
   opacity: 0.1;
-  color: #8c7b75;
+  background: center / contain no-repeat;
+  filter: grayscale(1) sepia(0.35);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse, black 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse, black 35%, transparent 72%);
   z-index: 0;
+}
+
+[data-screen="attract"] .watermark-layer {
+  background-image: var(--attract-photo);
+}
+
+[data-screen="slide"] .watermark-layer {
+  background-image: var(--slide-photo);
 }
 
 .screen {

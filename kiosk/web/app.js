@@ -1,10 +1,4 @@
 (() => {
-  const WATERMARKS = {
-    pioneers: `<svg viewBox="0 0 200 200" fill="currentColor"><path d="M92 18h16l5 22a62 62 0 0 1 18 7l15-17 12 10-10 20a62 62 0 0 1 12 14l22-5 6 15-20 11a62 62 0 0 1 0 20l20 11-6 15-22-5a62 62 0 0 1-12 14l10 20-12 10-15-17a62 62 0 0 1-18 7l-5 22H92l-5-22a62 62 0 0 1-18-7l-15 17-12-10 10-20a62 62 0 0 1-12-14l-22 5-6-15 20-11a62 62 0 0 1 0-20L12 84l6-15 22 5a62 62 0 0 1 12-14L42 40l12-10 15 17a62 62 0 0 1 18-7l5-22zm8 52a30 30 0 1 0 0 60 30 30 0 0 0 0-60z"/></svg>`,
-    "pocket-power": `<svg viewBox="0 0 200 200" fill="currentColor"><rect x="48" y="20" width="104" height="160" rx="14" fill="none" stroke="currentColor" stroke-width="10"/><rect x="66" y="38" width="68" height="32" rx="4"/><circle cx="76" cy="96" r="9"/><circle cx="100" cy="96" r="9"/><circle cx="124" cy="96" r="9"/><circle cx="76" cy="126" r="9"/><circle cx="100" cy="126" r="9"/><circle cx="124" cy="126" r="9"/><circle cx="76" cy="156" r="9"/><circle cx="100" cy="156" r="9"/><circle cx="124" cy="156" r="9"/></svg>`,
-    default: `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="8"><rect x="50" y="50" width="100" height="100" rx="10"/><path d="M80 20v30M100 20v30M120 20v30M80 150v30M100 150v30M120 150v30M20 80h30M20 100h30M20 120h30M150 80h30M150 100h30M150 120h30"/></svg>`,
-  };
-
   const state = {
     config: null,
     collections: null,
@@ -54,9 +48,6 @@
     });
 
     el("nav-pager").hidden = name !== "slide";
-    if (name !== "slide") {
-      el("watermark-layer").innerHTML = WATERMARKS.default;
-    }
     resetIdleTimer();
   }
 
@@ -78,14 +69,20 @@
     });
   }
 
+  function setPhoto(screen, item) {
+    const photo = el(`${screen}-image`);
+    photo.src = item.image_endpoint;
+    photo.alt = item.title;
+    el("watermark-layer").style.setProperty(`--${screen}-photo`, `url("${photo.src}")`);
+  }
+
   function renderAttractSlide() {
     const slides = state.config?.attract_slides || [];
     if (!slides.length) return;
     const item = slides[state.attractIndex % slides.length];
     el("attract-title").textContent = item.title;
     el("attract-desc").textContent = item.short_description;
-    el("attract-image").src = item.image_endpoint;
-    el("attract-image").alt = item.title;
+    setPhoto("attract", item);
     el("attract-caption-1").textContent = item.caption_line_1;
     el("attract-caption-2").textContent = item.caption_line_2;
   }
@@ -185,7 +182,6 @@
   function renderSlideView() {
     const col = state.currentCollection;
     el("slide-collection-name").textContent = col ? col.label : "Collection";
-    el("watermark-layer").innerHTML = WATERMARKS[col?.key] || WATERMARKS.default;
 
     const totalInCollection = col?.total_in_collection ?? state.exhibits.length;
     const toggleBtn = el("btn-toggle-highlights");
@@ -211,8 +207,7 @@
     el("btn-read-more").hidden = !item.has_long_description;
     renderMetaList(el("slide-meta"), item);
 
-    el("slide-image").src = item.image_endpoint;
-    el("slide-image").alt = item.title;
+    setPhoto("slide", item);
     el("slide-caption-1").textContent = item.caption_line_1;
     el("slide-caption-2").textContent = item.caption_line_2;
 
